@@ -6,7 +6,7 @@ import { useQuota } from '../hooks/useQuota.js';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useToast } from '../context/ToastContext.jsx';
 import { NominationForm } from '../components/NominationForm.jsx';
-import { Ticket } from '../components/Ticket.jsx';
+import { NominationRecord } from '../components/NominationRecord.jsx';
 import { Button } from '../components/ui/Button.jsx';
 import { EmptyState, ErrorNotice, Spinner } from '../components/ui/Feedback.jsx';
 
@@ -20,14 +20,14 @@ export default function NominatePage() {
 
   if (submitted) {
     return (
-      <section className="container page page--narrow success">
-        <h1 className="page__title">Nomination submitted</h1>
-        <p className="page__lead">
-          Keep this ID for your records. We will update the status here once the jury has reviewed it.
-        </p>
-        <Ticket nomination={submitted} animate />
+      <section className="wrap page page--narrow success">
+        <div className="page__header">
+          <h1 className="page__title">Nomination {submitted.nominationId} received</h1>
+          <p className="page__lead">Keep this ID for any question you send us. Its status changes here once the jury has reviewed it.</p>
+        </div>
+        <NominationRecord nomination={submitted} as="div" card />
         <div className="success__actions">
-          <Button to="/dashboard">View my nominations</Button>
+          <Button to="/dashboard">See my nominations</Button>
           {submitted.remaining > 0 && (
             <Button to="/awards" variant="ghost">
               Nominate in another category
@@ -39,11 +39,11 @@ export default function NominatePage() {
   }
 
   if (loading || !quota) return <Spinner label="Preparing the form" />;
-  if (error) return <div className="container page"><ErrorNotice error={error} onRetry={reload} /></div>;
+  if (error) return <div className="wrap page"><ErrorNotice error={error} onRetry={reload} /></div>;
 
   if (quota.remaining === 0) {
     return (
-      <section className="container page page--narrow">
+      <section className="wrap page page--narrow">
         <EmptyState
           title="You have used both nominations"
           action={<Button to="/dashboard">See my nominations</Button>}
@@ -65,7 +65,7 @@ export default function NominatePage() {
   };
 
   return (
-    <section className="container page page--narrow">
+    <section className="wrap page page--narrow">
       <header className="page__header">
         <Link to="/awards" className="text-link">
           Back to categories

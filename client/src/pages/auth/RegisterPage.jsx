@@ -36,7 +36,7 @@ export default function RegisterPage() {
   };
 
   return (
-    <AuthShell title="Create your account" intro="One account lets you nominate in up to two award categories.">
+    <AuthShell title="Create an account to nominate" intro="Your account holds up to two nominations and shows the jury’s decision on each.">
       <form className="form" onSubmit={onSubmit} noValidate>
         <ErrorNotice error={submitError} />
         <TextField label="Full name" autoComplete="name" value={form.name} onChange={update('name')} error={errors.name} />

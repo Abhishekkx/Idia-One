@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { render, screen } from '@testing-library/react';
-import { Ticket } from './Ticket.jsx';
+import { NominationRecord } from './NominationRecord.jsx';
 
 const nomination = {
   nominationId: 'OCAI26-00007',
@@ -12,24 +12,31 @@ const nomination = {
   remarks: 'Portfolio link was not public.',
 };
 
-describe('Ticket', () => {
-  it('shows the nomination ID, award, nominee and status', () => {
-    render(<Ticket nomination={nomination} />);
+const renderRecord = (props) =>
+  render(
+    <ul>
+      <NominationRecord nomination={{ ...nomination, ...props }} />
+    </ul>,
+  );
 
-    expect(screen.getByRole('article', { name: 'Nomination OCAI26-00007' })).toBeInTheDocument();
+describe('NominationRecord', () => {
+  it('shows the nomination ID, award, nominee, date and status', () => {
+    renderRecord();
+
+    expect(screen.getByRole('listitem', { name: 'Nomination OCAI26-00007' })).toBeInTheDocument();
     expect(screen.getByText('Green Champion')).toBeInTheDocument();
-    expect(screen.getByText('Ishaan Verma')).toBeInTheDocument();
+    expect(screen.getByText(/Ishaan Verma/)).toBeInTheDocument();
     expect(screen.getByText('Not selected')).toBeInTheDocument();
     expect(screen.getByText('12 Nov 2026')).toBeInTheDocument();
   });
 
-  it('shows admin remarks once a decision is made', () => {
-    render(<Ticket nomination={nomination} />);
+  it('shows the jury remark once a decision is made', () => {
+    renderRecord();
     expect(screen.getByText('Portfolio link was not public.')).toBeInTheDocument();
   });
 
-  it('hides remarks while the nomination is pending', () => {
-    render(<Ticket nomination={{ ...nomination, status: 'pending' }} />);
+  it('hides the remark while the nomination is under review', () => {
+    renderRecord({ status: 'pending' });
     expect(screen.queryByText('Portfolio link was not public.')).not.toBeInTheDocument();
   });
 });

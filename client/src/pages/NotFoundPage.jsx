@@ -3,7 +3,7 @@ import { EmptyState } from '../components/ui/Feedback.jsx';
 
 export default function NotFoundPage() {
   return (
-    <section className="container page page--narrow">
+    <section className="wrap page page--narrow">
       <EmptyState title="This page does not exist" action={<Button to="/">Go to the home page</Button>}>
         The link may be old or mistyped.
       </EmptyState>

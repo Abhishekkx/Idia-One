@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { NavLink, Outlet, useNavigate } from 'react-router-dom';
+import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { LogOut, Menu, X } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext.jsx';
 import { Brand } from './Brand.jsx';
@@ -10,30 +10,35 @@ export function SiteLayout() {
   const navigate = useNavigate();
   const [open, setOpen] = useState(false);
 
+  const close = () => setOpen(false);
+
   const signOut = async () => {
+    close();
     await logout();
     navigate('/');
   };
 
-  const close = () => setOpen(false);
-
   return (
     <div className="site">
+      <a href="#main" className="skip-link">
+        Skip to content
+      </a>
       <header className="site-header">
-        <div className="container site-header__inner">
+        <div className="wrap site-header__inner">
           <Brand />
           <button
             type="button"
             className="icon-btn site-header__toggle"
             onClick={() => setOpen((v) => !v)}
             aria-expanded={open}
-            aria-label="Toggle navigation"
+            aria-controls="site-nav"
+            aria-label={open ? 'Close menu' : 'Open menu'}
           >
-            {open ? <X size={22} /> : <Menu size={22} />}
+            {open ? <X size={20} /> : <Menu size={20} />}
           </button>
-          <nav className={`site-nav ${open ? 'site-nav--open' : ''}`} aria-label="Main">
+          <nav id="site-nav" className={`site-nav ${open ? 'site-nav--open' : ''}`} aria-label="Main">
             <NavLink to="/awards" className="site-nav__link" onClick={close}>
-              Awards
+              Award categories
             </NavLink>
             {user && !isAdmin && (
               <NavLink to="/dashboard" className="site-nav__link" onClick={close}>
@@ -46,8 +51,8 @@ export function SiteLayout() {
               </NavLink>
             )}
             {user ? (
-              <button type="button" className="site-nav__link site-nav__signout" onClick={signOut}>
-                <LogOut size={16} /> Sign out
+              <button type="button" className="site-nav__link" onClick={signOut}>
+                <LogOut size={16} aria-hidden="true" /> Sign out
               </button>
             ) : (
               <>
@@ -62,13 +67,21 @@ export function SiteLayout() {
           </nav>
         </div>
       </header>
-      <main className="site-main">
+      <main id="main" className="site-main">
         <Outlet />
       </main>
       <footer className="site-footer">
-        <div className="container site-footer__inner">
+        <div className="wrap site-footer__inner">
           <Brand light />
-          <p>Organised by IdiaOne Events. Nominations close on 31 January 2027.</p>
+          <nav className="site-footer__nav" aria-label="Footer">
+            <Link to="/awards">Award categories</Link>
+            <Link to={user ? '/dashboard' : '/login'}>My nominations</Link>
+            {!user && <Link to="/register">Create account</Link>}
+          </nav>
+          <div className="site-footer__legal">
+            <span>© 2026 IdiaOne Events</span>
+            <Link to="/credits">Photographs via Wikimedia Commons</Link>
+          </div>
         </div>
       </footer>
     </div>

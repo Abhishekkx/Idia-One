@@ -22,3 +22,14 @@ export const STATUS_LABEL = {
 };
 
 export const ageLabel = (group) => (group === '60+' ? '60 and above' : `${group.replace('-', ' to ')} years`);
+
+export const ageRange = (groups = []) => {
+  const indexes = groups.map((g) => AGE_GROUPS.indexOf(g)).filter((i) => i >= 0).sort((a, b) => a - b);
+  if (!indexes.length) return '';
+  const contiguous = indexes.every((value, i) => i === 0 || value === indexes[i - 1] + 1);
+  if (!contiguous) return indexes.map((i) => ageLabel(AGE_GROUPS[i])).join(', ');
+  const first = AGE_GROUPS[indexes[0]].split(/[-+]/)[0];
+  const lastGroup = AGE_GROUPS[indexes[indexes.length - 1]];
+  if (lastGroup === '60+') return `Ages ${first} and above`;
+  return `Ages ${first} to ${lastGroup.split('-')[1]}`;
+};

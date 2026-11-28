@@ -23,7 +23,7 @@ export function AdminLayout() {
   return (
     <div className="admin">
       <aside className="admin-sidebar">
-        <Brand to="/admin" light />
+        <Brand to="/admin" />
         <nav className="admin-nav" aria-label="Admin">
           {links.map(({ to, label, icon: Icon, end }) => (
             <NavLink key={to} to={to} end={end} className="admin-nav__link">

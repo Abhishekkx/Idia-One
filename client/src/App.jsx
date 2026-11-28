@@ -11,6 +11,7 @@ import RegisterPage from './pages/auth/RegisterPage.jsx';
 import NominatePage from './pages/NominatePage.jsx';
 import DashboardPage from './pages/DashboardPage.jsx';
 import NotFoundPage from './pages/NotFoundPage.jsx';
+import CreditsPage from './pages/CreditsPage.jsx';
 
 const AdminOverview = lazy(() => import('./pages/admin/AdminOverview.jsx'));
 const AdminNominations = lazy(() => import('./pages/admin/AdminNominations.jsx'));
@@ -24,6 +25,7 @@ export default function App() {
         <Route element={<SiteLayout />}>
           <Route index element={<HomePage />} />
           <Route path="awards" element={<AwardsPage />} />
+          <Route path="credits" element={<CreditsPage />} />
           <Route element={<GuestOnly />}>
             <Route path="login" element={<LoginPage />} />
             <Route path="register" element={<RegisterPage />} />

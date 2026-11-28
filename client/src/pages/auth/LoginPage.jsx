@@ -34,7 +34,7 @@ export default function LoginPage() {
   };
 
   return (
-    <AuthShell title="Welcome back" intro="Sign in to submit nominations and follow their progress.">
+    <AuthShell title="Sign in to your nominations" intro="Use the email you registered with.">
       <form className="form" onSubmit={onSubmit} noValidate>
         <ErrorNotice error={submitError} />
         <TextField label="Email" type="email" autoComplete="email" value={form.email} onChange={update('email')} error={errors.email} />

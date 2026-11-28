@@ -15,7 +15,7 @@ Built with MongoDB, Express, React and Node.js, and deployable to Vercel as a si
 - Award categories loaded from the database with search, track filter, age group filter and server-side pagination
 - Nomination form for self or someone else, with the age group list limited to what the chosen award accepts
 - Parent or guardian section that appears for the 8 to 17 age group and is required by the API
-- My Nominations dashboard showing each nomination as an entry pass with its ID, award, nominee, submission date and status, plus a counter of remaining nominations
+- My Nominations dashboard listing each nomination with its ID, award, nominee, submission date and status, plus a counter of remaining nominations
 
 **Admin app**
 
@@ -59,7 +59,7 @@ All rules are enforced by the API. The UI mirrors them for faster feedback.
 ├── client/                   React app
 │   └── src/
 │       ├── api/              Axios instance and endpoint functions
-│       ├── components/       Ticket, AwardCard, NominationForm, layout and UI kit
+│       ├── components/       NominationForm, NominationRecord, AwardItem, layout and UI kit
 │       ├── context/          Auth and toast providers
 │       ├── hooks/            useAsync, useDebounce, useQuota
 │       ├── lib/              Constants, formatting, validation
@@ -209,6 +209,16 @@ The database connection is cached between invocations so warm requests reuse it.
 - Search input is escaped before it is used in a regular expression
 - Helmet headers, a 100 KB body limit, and rate limiting on sign in and registration
 - Production errors do not leak stack traces
+
+## Design
+
+- IdiaOne's own maroon on a cool stone ground, with one dark band for the closing section and footer
+- One typeface, Schibsted Grotesk, at regular weight in sentence case
+- Lists and hairline rules in place of stacks of cards; one button style that lifts on hover and presses on click
+- One entrance on the home page hero; no scroll animations
+- Photographs of a real auditorium, a stage microphone and theatre seats
+
+The three photographs are licensed stand-ins from Wikimedia Commons, credited at `/credits`. Replace them with IdiaOne's own event photographs in `client/public/photos` before a public launch.
 
 ## Notes
 
