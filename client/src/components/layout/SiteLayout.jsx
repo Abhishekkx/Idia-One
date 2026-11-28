@@ -1,14 +1,17 @@
 import { useState } from 'react';
-import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
+import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { LogOut, Menu, X } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext.jsx';
 import { Brand } from './Brand.jsx';
+import { Closing } from './Closing.jsx';
 import { Button } from '../ui/Button.jsx';
 
 export function SiteLayout() {
   const { user, isAdmin, logout } = useAuth();
   const navigate = useNavigate();
+  const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
+  const isHome = pathname === '/';
 
   const close = () => setOpen(false);
 
@@ -67,20 +70,23 @@ export function SiteLayout() {
           </nav>
         </div>
       </header>
-      <main id="main" className="site-main">
+      <main id="main" className={`site-main ${isHome ? 'site-main--home' : ''}`}>
         <Outlet />
       </main>
-      <footer className="site-footer">
-        <div className="wrap site-footer__inner">
-          <Brand light />
-          <nav className="site-footer__nav" aria-label="Footer">
-            <Link to="/awards">Award categories</Link>
-            <Link to={user ? '/dashboard' : '/login'}>My nominations</Link>
-            {!user && <Link to="/register">Create account</Link>}
-          </nav>
-          <div className="site-footer__legal">
-            <span>© 2026 IdiaOne Events</span>
-            <Link to="/credits">Photographs via Wikimedia Commons</Link>
+      <footer className={`site-footer ${isHome ? 'closing screen' : ''}`}>
+        <div className="wrap">
+          {isHome && <Closing />}
+          <div className="site-footer__inner">
+            <Brand light />
+            <nav className="site-footer__nav" aria-label="Footer">
+              <Link to="/awards">Award categories</Link>
+              <Link to={user ? '/dashboard' : '/login'}>My nominations</Link>
+              {!user && <Link to="/register">Create account</Link>}
+            </nav>
+            <div className="site-footer__legal">
+              <span>© 2026 IdiaOne Events</span>
+              <Link to="/credits">Photographs via Wikimedia Commons</Link>
+            </div>
           </div>
         </div>
       </footer>

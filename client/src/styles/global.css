@@ -2166,3 +2166,303 @@ a.stat:hover {
     grid-column: 1 / -1;
   }
 }
+
+html {
+  scroll-padding-top: 0;
+}
+
+.site-header {
+  position: fixed;
+  left: 0;
+  right: 0;
+}
+
+.site-main {
+  padding-top: var(--header-h);
+}
+
+.site-main--home {
+  padding-top: 0;
+}
+
+.grid12 {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 24px;
+}
+
+.screen {
+  --padt: 120px;
+  --padb: 64px;
+  height: calc(var(--h, 1) * 100svh);
+  padding: var(--padt) 0 var(--padb);
+  overflow: clip;
+}
+
+.hero {
+  border-bottom: 0;
+}
+
+.hero__inner {
+  min-height: 0;
+  padding-block: 0;
+  align-items: start;
+  gap: 0 24px;
+}
+
+.hero__copy {
+  grid-column: 1 / 6;
+  gap: 1.5rem;
+}
+
+.hero__photo {
+  grid-column: 6 / 13;
+  height: auto;
+  min-height: 0;
+  max-height: none;
+  aspect-ratio: 4 / 3;
+}
+
+.section {
+  padding-block: var(--padt) var(--padb);
+}
+
+.section + .section {
+  border-top: 0;
+}
+
+.section--surface {
+  background: var(--surface);
+}
+
+.section__intro {
+  max-width: 628px;
+  margin-bottom: 2.5rem;
+}
+
+.process {
+  margin-top: 2.5rem;
+  gap: 0 24px;
+  align-items: start;
+}
+
+.process__list {
+  grid-column: 1 / 6;
+}
+
+.process__photo {
+  grid-column: 6 / 13;
+  min-height: 0;
+  aspect-ratio: 4 / 3;
+}
+
+.closing.screen {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: var(--inv-bg);
+}
+
+.closing__row {
+  display: grid;
+  gap: 2.5rem;
+}
+
+.closing__side {
+  max-width: 519px;
+}
+
+.site-footer__inner {
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 24px;
+}
+
+.site-footer__inner > .brand {
+  grid-column: 1 / 6;
+}
+
+.site-footer__nav {
+  grid-column: 6 / 13;
+}
+
+.closing.screen .site-footer__inner {
+  padding-bottom: 0;
+}
+
+@media (max-width: 1023px) {
+  .hero__inner {
+    grid-template-rows: auto minmax(0, 1fr);
+    height: 100%;
+    row-gap: 2rem;
+  }
+
+  .hero__copy,
+  .hero__photo,
+  .process__list,
+  .process__photo {
+    grid-column: 1 / -1;
+  }
+
+  .hero__photo {
+    aspect-ratio: auto;
+    height: 100%;
+  }
+
+  .process {
+    row-gap: 2rem;
+  }
+
+  .process__photo {
+    aspect-ratio: 3 / 2;
+  }
+}
+
+@media (max-width: 639px) {
+  .screen {
+    --padt: 96px;
+    --padb: 48px;
+    height: calc(var(--hm, 1) * 100lvh);
+  }
+
+  .grid12,
+  .site-footer__inner {
+    grid-template-columns: minmax(0, 1fr);
+    column-gap: 12px;
+  }
+
+  .site-footer__inner > .brand,
+  .site-footer__nav {
+    grid-column: 1 / -1;
+  }
+
+  .process__photo {
+    display: none;
+  }
+
+  .hero__inner {
+    row-gap: 1.5rem;
+  }
+}
+
+:root {
+  --font-display: var(--font);
+  --display-weight: 400;
+  --display-tracking: -0.03em;
+  --t-h2: clamp(2rem, 3.8vw, 3.4rem);
+}
+
+.split {
+  gap: 0 24px;
+  align-items: start;
+}
+
+.split__text {
+  grid-column: 1 / 6;
+}
+
+.split__photo {
+  grid-column: 6 / 13;
+  margin: 0;
+  aspect-ratio: 3 / 2;
+  border-radius: var(--r-frame);
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.split__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.index {
+  border-top: 0;
+}
+
+.index__row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.2rem;
+  padding: 0.9rem 0;
+}
+
+.section__intro {
+  margin-bottom: 2rem;
+}
+
+.section > .wrap > .section__title + .split {
+  margin-top: 2rem;
+}
+
+.process__list {
+  border-top: 0;
+}
+
+.process__list li {
+  padding: 1rem 0;
+}
+
+.statement {
+  background: var(--surface);
+}
+
+.statement .mo-wh__text {
+  max-width: 24ch;
+}
+
+.site-footer.closing .closing__row {
+  padding-bottom: 3.5rem;
+}
+
+.closing.screen {
+  display: block;
+}
+
+.closing .site-footer__inner {
+  padding-top: 2.5rem;
+}
+
+@media (max-width: 1023px) {
+  .split__text,
+  .split__photo {
+    grid-column: 1 / -1;
+  }
+
+  .split {
+    row-gap: 1.5rem;
+  }
+}
+
+@media (max-width: 639px) {
+  .process__photo {
+    display: block;
+  }
+
+
+  .index__row {
+    padding: 0.7rem 0;
+  }
+}
+
+.hero > .wrap {
+  height: 100%;
+}
+
+.hero-text {
+  align-items: start;
+  gap: 0 24px;
+}
+
+@media (max-width: 1023px) {
+  .hero-text {
+    grid-template-rows: auto minmax(0, 1fr);
+    height: 100%;
+    row-gap: 1.5rem;
+  }
+}
+
+.statement .mo-wh__text {
+  font-size: clamp(2.2rem, 4.8vw, 4.4rem);
+  line-height: 1.12;
+  max-width: 22ch;
+}
