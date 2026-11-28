@@ -3,7 +3,7 @@ import { User } from '../models/User.js';
 import { Award } from '../models/Award.js';
 import { Nomination } from '../models/Nomination.js';
 import { ApiError } from '../utils/ApiError.js';
-import { NOMINATION_STATUS, ROLES } from '../utils/constants.js';
+import { AGE_GROUPS, NOMINATION_STATUS, ROLES } from '../utils/constants.js';
 import { escapeRegex, paginationMeta, sendSuccess } from '../utils/response.js';
 
 export const dashboard = async (_req, res) => {
@@ -20,8 +20,9 @@ export const dashboard = async (_req, res) => {
     ]),
     Nomination.aggregate([
       { $group: { _id: '$nominee.ageGroup', count: { $sum: 1 } } },
-      { $project: { _id: 0, ageGroup: '$_id', count: 1 } },
-      { $sort: { ageGroup: 1 } },
+      { $project: { _id: 0, ageGroup: '$_id', count: 1, order: { $indexOfArray: [AGE_GROUPS, '$_id'] } } },
+      { $sort: { order: 1 } },
+      { $project: { order: 0 } },
     ]),
     Nomination.find()
       .sort({ createdAt: -1 })
