@@ -3,6 +3,7 @@ import { nominationsApi } from '../api/index.js';
 import { useAsync } from '../hooks/useAsync.js';
 import { useAuth } from '../context/AuthContext.jsx';
 import { NominationRecord } from '../components/NominationRecord.jsx';
+import { PageHero } from '../components/PageHero.jsx';
 import { Button } from '../components/ui/Button.jsx';
 import { Pagination } from '../components/ui/Pagination.jsx';
 import { EmptyState, ErrorNotice, Spinner } from '../components/ui/Feedback.jsx';
@@ -21,31 +22,38 @@ export default function DashboardPage() {
   const firstName = user?.name?.split(' ')[0];
 
   return (
-    <section className="wrap page">
-      <header className="dash-head">
-        <div className="page__header dash-head__title">
-          <h1 className="page__title">{firstName}’s nominations</h1>
-          <p className="page__lead">The jury’s decision and remark appear here as soon as a nomination is reviewed.</p>
-        </div>
-        {quota && (
-          <div className="quota">
-            <span className="quota__count">
-              {quota.used} of {quota.limit}
-            </span>
-            <span className="quota__text">
-              categories used
-              <br />
-              {quota.remaining > 0 ? `${quota.remaining} left` : 'none left'}
-            </span>
-            {quota.remaining > 0 && (
-              <Button to="/awards" size="sm">
-                Start a nomination
-              </Button>
-            )}
-          </div>
-        )}
-      </header>
+    <>
+      <PageHero
+        eyebrow="Your dashboard"
+        title={`${firstName}’s nominations`}
+        aside={
+          quota && (
+            <div className="quota">
+              <div className="quota__slots" aria-hidden="true">
+                {Array.from({ length: quota.limit }, (_, i) => (
+                  <span key={i} className={`quota__slot ${i < quota.used ? 'is-used' : ''}`} />
+                ))}
+              </div>
+              <p className="quota__text">
+                <strong>
+                  {quota.used} of {quota.limit}
+                </strong>{' '}
+                categories used
+              </p>
+              {quota.remaining > 0 && (
+                <Button to="/awards" size="sm" variant="gold">
+                  Start a nomination
+                </Button>
+              )}
+            </div>
+          )
+        }
+      >
+        <p>The jury’s decision and remark appear here as soon as a nomination is reviewed.</p>
+      </PageHero>
 
+    <section className="wrap page page--flush">
+      <div className="panel panel--list">
       <div className="tabs" role="group" aria-label="Filter by status">
         {['', ...STATUSES].map((s) => (
           <button
@@ -85,8 +93,10 @@ export default function DashboardPage() {
           </EmptyState>
         )
       )}
+      </div>
 
       <Pagination meta={meta} onChange={setPage} />
     </section>
+    </>
   );
 }

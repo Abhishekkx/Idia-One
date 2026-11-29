@@ -6,6 +6,7 @@ import { useAsync } from '../hooks/useAsync.js';
 import { useDebounce } from '../hooks/useDebounce.js';
 import { awardState, useQuota } from '../hooks/useQuota.js';
 import { AwardItem } from '../components/AwardItem.jsx';
+import { PageHero } from '../components/PageHero.jsx';
 import { Pagination } from '../components/ui/Pagination.jsx';
 import { EmptyState, ErrorNotice, Spinner } from '../components/ui/Feedback.jsx';
 import { AGE_GROUPS, TRACKS, ageLabel } from '../lib/constants.js';
@@ -38,23 +39,30 @@ export default function AwardsPage() {
 
   const q = params.get('q') || '';
   const { data, meta, loading, error, reload } = useAsync(
-    () => awardsApi.list({ q, track, ageGroup, page, limit: 8 }),
+    () => awardsApi.list({ q, track, ageGroup, page, limit: 9 }),
     [q, track, ageGroup, page],
   );
 
   const hasFilters = q || track || ageGroup;
 
   return (
-    <section className="wrap page">
-      <header className="page__header">
-        <h1 className="page__title">Award categories</h1>
-        <p className="page__lead">
-          {quota
-            ? `You have ${quota.remaining} of ${quota.limit} nominations left. Each category below lists who can enter.`
-            : 'Each account can nominate in two categories. Each category below lists who can enter.'}
-        </p>
-      </header>
+    <>
+      <PageHero
+        eyebrow="OCAI Awards 2026"
+        title="Award categories"
+        overlap
+        aside={
+          <div className="hero-stat">
+            <span className="hero-stat__value">{quota ? `${quota.remaining}/${quota.limit}` : meta?.total ?? '–'}</span>
+            <span className="hero-stat__label">{quota ? 'nominations left on your account' : 'categories open for nominations'}</span>
+          </div>
+        }
+      >
+        <p>Every category lists who can enter and which age groups it accepts. Filter by track or age to find the right fit.</p>
+      </PageHero>
 
+    <section className="wrap page page--flush">
+      <div className="toolbar">
       <div className="filters">
         <label className="search">
           <Search size={18} aria-hidden="true" />
@@ -93,15 +101,16 @@ export default function AwardsPage() {
           </button>
         ))}
       </div>
+      </div>
 
       <ErrorNotice error={error} onRetry={reload} />
 
       {loading && !data ? (
         <Spinner label="Loading categories" />
       ) : data?.length ? (
-        <ul className={`awards-list ${loading ? 'is-loading' : ''}`}>
-          {data.map((award) => (
-            <AwardItem key={award._id} award={award} state={awardState(quota, award._id)} />
+        <ul className={`award-grid ${loading ? 'is-loading' : ''}`}>
+          {data.map((award, i) => (
+            <AwardItem key={award._id} award={award} index={i} state={awardState(quota, award._id)} />
           ))}
         </ul>
       ) : (
@@ -130,5 +139,6 @@ export default function AwardsPage() {
 
       <Pagination meta={meta} onChange={(p) => setFilter('page', String(p))} />
     </section>
+    </>
   );
 }

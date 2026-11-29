@@ -212,10 +212,11 @@ The database connection is cached between invocations so warm requests reuse it.
 
 ## Design
 
-- IdiaOne's own maroon on a cool stone ground, with one dark band for the closing section and footer
-- One typeface, Schibsted Grotesk, at regular weight in sentence case
-- Lists and hairline rules in place of stacks of cards; one button style that lifts on hover and presses on click
-- One entrance on the home page hero; no scroll animations
+- Awards-night palette: near-black and warm white with a gold accent, set in Cormorant Garamond for headings and Manrope for text
+- Home page: full-bleed hero with a live countdown, a scrolling ticker of categories, category cards, a sticky "how it works" story with a scroll progress line, count-up figures, an FAQ and a closing call to action
+- Scroll motion without a library (`client/src/hooks/useScrollEffects.js`): elements reveal with a stagger as they enter the screen, the hero photograph drifts with the scroll, a gold bar tracks reading progress, and the header turns solid once you leave the hero
+- Inner pages share a dark banner, sticky filters, card grids and a two-column nomination form with a guide panel
+- Every animation is switched off under `prefers-reduced-motion`
 - Photographs of a real auditorium, a stage microphone and theatre seats
 
 The three photographs are licensed stand-ins from Wikimedia Commons, credited at `/credits`. Replace them with IdiaOne's own event photographs in `client/public/photos` before a public launch.

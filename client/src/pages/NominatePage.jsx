@@ -7,7 +7,9 @@ import { useAuth } from '../context/AuthContext.jsx';
 import { useToast } from '../context/ToastContext.jsx';
 import { NominationForm } from '../components/NominationForm.jsx';
 import { NominationRecord } from '../components/NominationRecord.jsx';
+import { PageHero } from '../components/PageHero.jsx';
 import { Button } from '../components/ui/Button.jsx';
+import { ArrowLeft, Hash, Link2, ListChecks, ShieldCheck } from 'lucide-react';
 import { EmptyState, ErrorNotice, Spinner } from '../components/ui/Feedback.jsx';
 
 export default function NominatePage() {
@@ -65,26 +67,51 @@ export default function NominatePage() {
   };
 
   return (
-    <section className="wrap page page--narrow">
-      <header className="page__header">
-        <Link to="/awards" className="text-link">
-          Back to categories
-        </Link>
-        <h1 className="page__title">{initial ? initial.title : 'Submit a nomination'}</h1>
-        <p className="page__lead">
+    <>
+      <PageHero eyebrow={initial ? initial.track : 'New nomination'} title={initial ? initial.title : 'Submit a nomination'}>
+        <p>
           {quota.used === 0
-            ? 'This will be your first of two nominations.'
-            : 'This will be your second and final nomination.'}
+            ? 'This will be your first of two nominations. It takes about five minutes.'
+            : 'This will be your second and final nomination. It takes about five minutes.'}
         </p>
-      </header>
-      <NominationForm
-        key={initial?._id || 'blank'}
-        awards={awards}
-        user={user}
-        takenAwardIds={quota.awardIds}
-        initialAwardId={initial && !quota.awardIds.includes(initial._id) ? initial._id : ''}
-        onSubmit={submit}
-      />
-    </section>
+      </PageHero>
+      <section className="wrap page page--flush form-layout">
+        <div className="form-layout__main">
+          <Link to="/awards" className="text-link back-link">
+            <ArrowLeft size={16} aria-hidden="true" /> Back to categories
+          </Link>
+          <NominationForm
+            key={initial?._id || 'blank'}
+            awards={awards}
+            user={user}
+            takenAwardIds={quota.awardIds}
+            initialAwardId={initial && !quota.awardIds.includes(initial._id) ? initial._id : ''}
+            onSubmit={submit}
+          />
+        </div>
+        <aside className="form-layout__aside">
+          <div className="guide">
+            <h2 className="guide__title">Before you submit</h2>
+            <ul className="guide__list">
+              <li>
+                <ListChecks size={18} aria-hidden="true" /> Check the nominee meets every eligibility rule shown in the form.
+              </li>
+              <li>
+                <Link2 size={18} aria-hidden="true" /> Use a public profile link the jury can open without signing in.
+              </li>
+              <li>
+                <ShieldCheck size={18} aria-hidden="true" /> For ages 8 to 17, have a parent or guardian’s mobile number ready.
+              </li>
+              <li>
+                <Hash size={18} aria-hidden="true" /> You get a nomination ID the moment you submit.
+              </li>
+            </ul>
+            <p className="guide__quota">
+              {quota.remaining} of {quota.limit} nominations left on your account
+            </p>
+          </div>
+        </aside>
+      </section>
+    </>
   );
 }
