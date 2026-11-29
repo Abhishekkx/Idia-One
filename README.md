@@ -214,7 +214,8 @@ The database connection is cached between invocations so warm requests reuse it.
 
 - Awards-night palette: near-black and warm white with a gold accent, set in Cormorant Garamond for headings and Manrope for text
 - Home page: full-bleed hero with a live countdown, a scrolling ticker of categories, category cards, a sticky "how it works" story with a scroll progress line, count-up figures, an FAQ and a closing call to action
-- Scroll motion without a library (`client/src/hooks/useScrollEffects.js`): elements reveal with a stagger as they enter the screen, the hero photograph drifts with the scroll, a gold bar tracks reading progress, and the header turns solid once you leave the hero
+- An opening sequence on the first visit of each session: a gold trophy draws itself, then OCAI and Awards 2026 rise in before the page is revealed (tap to skip)
+- Scroll motion without a library (`client/src/hooks/useScrollEffects.js`, `client/src/styles/motion.css`): elements reveal from the left, right, below or as a clip, and replay from above when you scroll back up; the hero photograph, copy and gold orbit move with the scroll; a band of large words slides in opposite directions; the step nearest the centre lights up; the closing card grows into place; the header hides while scrolling down and returns on the way up
 - Inner pages share a dark banner, sticky filters, card grids and a two-column nomination form with a guide panel
 - Every animation is switched off under `prefers-reduced-motion`
 - Photographs of a real auditorium, a stage microphone and theatre seats

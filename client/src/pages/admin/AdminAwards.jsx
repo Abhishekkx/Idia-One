@@ -7,7 +7,7 @@ import { useToast } from '../../context/ToastContext.jsx';
 import { Button } from '../../components/ui/Button.jsx';
 import { Pagination } from '../../components/ui/Pagination.jsx';
 import { EmptyState, ErrorNotice, Spinner } from '../../components/ui/Feedback.jsx';
-import { TRACKS } from '../../lib/constants.js';
+import { TRACKS, ageLabel } from '../../lib/constants.js';
 import { AwardEditor } from './AwardEditor.jsx';
 
 export default function AdminAwards() {
@@ -103,7 +103,7 @@ export default function AdminAwards() {
                       {award.track}, {award.eligibility.length} criteria
                     </span>
                   </td>
-                  <td className="cell-wrap">{award.ageGroups.join(', ')}</td>
+                  <td className="cell-wrap">{award.ageGroups.map(ageLabel).join(', ')}</td>
                   <td>{award.nominationCount}</td>
                   <td>
                     <label className="switch">

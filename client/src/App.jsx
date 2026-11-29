@@ -4,6 +4,7 @@ import { SiteLayout } from './components/layout/SiteLayout.jsx';
 import { AdminLayout } from './components/layout/AdminLayout.jsx';
 import { GuestOnly, RequireAuth } from './components/layout/Guards.jsx';
 import { Spinner } from './components/ui/Feedback.jsx';
+import { Intro } from './components/Intro.jsx';
 import HomePage from './pages/HomePage.jsx';
 import AwardsPage from './pages/AwardsPage.jsx';
 import LoginPage from './pages/auth/LoginPage.jsx';
@@ -21,6 +22,7 @@ const AdminUsers = lazy(() => import('./pages/admin/AdminUsers.jsx'));
 export default function App() {
   return (
     <Suspense fallback={<Spinner />}>
+      <Intro />
       <Routes>
         <Route element={<SiteLayout />}>
           <Route index element={<HomePage />} />

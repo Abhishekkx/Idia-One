@@ -53,7 +53,7 @@ export default function AwardsPage() {
         overlap
         aside={
           <div className="hero-stat">
-            <span className="hero-stat__value">{quota ? `${quota.remaining}/${quota.limit}` : meta?.total ?? '–'}</span>
+            <span className="hero-stat__value">{quota ? `${quota.remaining}/${quota.limit}` : meta?.total ?? 0}</span>
             <span className="hero-stat__label">{quota ? 'nominations left on your account' : 'categories open for nominations'}</span>
           </div>
         }

@@ -64,8 +64,17 @@ export default function HomePage() {
   return (
     <>
       <section className="gala">
-        <div className="gala__media" data-parallax aria-hidden="true">
+        <div className="gala__media" aria-hidden="true">
           <Photo photo={PHOTOS.hall} sizes="100vw" eager />
+        </div>
+        <div className="gala__orbit" aria-hidden="true">
+          <span />
+          <span />
+        </div>
+        <div className="gala__sparks" aria-hidden="true">
+          {Array.from({ length: 14 }, (_, i) => (
+            <i key={i} style={{ '--x': `${(i * 37) % 100}%`, '--t': `${6 + (i % 5) * 1.7}s`, '--s': `${i * 0.45}s` }} />
+          ))}
         </div>
         <div className="wrap gala__inner">
           <div className="gala__copy">
@@ -95,7 +104,7 @@ export default function HomePage() {
             </div>
             <div>
               <dt>Open categories</dt>
-              <dd>{meta ? <CountUp value={meta.total} /> : '–'}</dd>
+              <dd><CountUp value={meta?.total || 0} /></dd>
             </div>
             <div>
               <dt>Nominations per account</dt>
@@ -121,7 +130,7 @@ export default function HomePage() {
             <div>
               <p className="eyebrow">Award categories</p>
               <h2 id="categories-title" className="block__title">
-                Six tracks, one stage for every kind of achievement
+                Find the award that fits your nominee
               </h2>
             </div>
             <Link to="/awards" className="text-link">
@@ -135,8 +144,8 @@ export default function HomePage() {
                 key={award._id}
                 to={`/nominate/${award.slug}`}
                 className="cat-card"
-                data-reveal
-                style={{ '--i': i }}
+                data-reveal={['left', 'up', 'right'][i % 3]}
+                style={{ '--i': i % 3 }}
               >
                 <div className="cat-card__top">
                   <TrackIcon track={award.track} />
@@ -156,6 +165,20 @@ export default function HomePage() {
         </div>
       </section>
 
+      <section className="words" data-scroll aria-label="Who can be nominated">
+        <p className="words__row words__row--a" aria-hidden="true">
+          {['Founders', 'Artists', 'Athletes', 'Innovators', 'Founders', 'Artists', 'Athletes'].map((word, i) => (
+            <span key={`a-${i}`}>{word}</span>
+          ))}
+        </p>
+        <p className="words__row words__row--b" aria-hidden="true">
+          {['Students', 'Leaders', 'Makers', 'Changemakers', 'Students', 'Leaders', 'Makers'].map((word, i) => (
+            <span key={`b-${i}`}>{word}</span>
+          ))}
+        </p>
+        <p className="sr-only">Students, founders, artists, athletes, innovators and community leaders can all be nominated.</p>
+      </section>
+
       <section className="story" data-scroll-track aria-labelledby="process-title">
         <div className="wrap story__grid">
           <div className="story__aside">
@@ -165,19 +188,19 @@ export default function HomePage() {
                 From your first click to the jury’s decision
               </h2>
               <p className="block__text">
-                Four steps, all tracked in your dashboard. No paperwork, no emails to chase.
+                Four steps, each one tracked in your dashboard as it happens.
               </p>
               <div className="story__meter" aria-hidden="true">
                 <span />
               </div>
-              <figure className="story__photo">
+              <figure className="story__photo" data-reveal="clip">
                 <Photo photo={PHOTOS.microphone} sizes="(max-width: 900px) 100vw, 40vw" />
               </figure>
             </div>
           </div>
           <ol className="story__steps">
             {steps.map(({ icon: Icon, title, text }, i) => (
-              <li key={title} className="step" data-reveal style={{ '--i': 0 }}>
+              <li key={title} className="step" data-step data-reveal="right">
                 <span className="step__num">0{i + 1}</span>
                 <span className="step__icon" aria-hidden="true">
                   <Icon size={22} strokeWidth={1.75} />
@@ -192,25 +215,25 @@ export default function HomePage() {
 
       <section className="numbers" aria-label="The awards in numbers">
         <div className="wrap numbers__grid">
-          <div className="numbers__item" data-reveal style={{ '--i': 0 }}>
+          <div className="numbers__item" data-reveal="scale" style={{ '--i': 0 }}>
             <span className="numbers__value">
               <CountUp value={TRACKS.length} />
             </span>
             <span className="numbers__label">Award tracks</span>
           </div>
-          <div className="numbers__item" data-reveal style={{ '--i': 1 }}>
+          <div className="numbers__item" data-reveal="scale" style={{ '--i': 1 }}>
             <span className="numbers__value">
               <CountUp value={meta?.total || 0} />
             </span>
             <span className="numbers__label">Categories open now</span>
           </div>
-          <div className="numbers__item" data-reveal style={{ '--i': 2 }}>
+          <div className="numbers__item" data-reveal="scale" style={{ '--i': 2 }}>
             <span className="numbers__value">
               <CountUp value={AGE_GROUPS.length} />
             </span>
             <span className="numbers__label">Age groups, from 8 to 60+</span>
           </div>
-          <div className="numbers__item" data-reveal style={{ '--i': 3 }}>
+          <div className="numbers__item" data-reveal="scale" style={{ '--i': 3 }}>
             <span className="numbers__value">
               <CountUp value={days} />
             </span>
@@ -221,7 +244,7 @@ export default function HomePage() {
 
       <section className="block" aria-labelledby="rules-title">
         <div className="wrap split">
-          <div className="split__lead" data-reveal>
+          <div className="split__lead" data-reveal="left">
             <p className="eyebrow">Before you nominate</p>
             <h2 id="rules-title" className="block__title">
               The rules, in plain words
@@ -248,7 +271,7 @@ export default function HomePage() {
 
       <section className="cta" aria-labelledby="cta-title">
         <div className="wrap">
-          <div className="cta__card" data-reveal>
+          <div className="cta__card" data-scroll>
             <div className="cta__media" aria-hidden="true">
               <Photo photo={PHOTOS.seats} sizes="(max-width: 900px) 100vw, 50vw" />
             </div>
